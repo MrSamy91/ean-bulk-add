@@ -1,0 +1,12 @@
+# Fichier d'exemple - 1 EAN par ligne
+# Les lignes commencant par # ou vides sont ignorees
+#
+# Pour utiliser tes vrais EAN sans risquer de les pousser publiquement,
+# cree un autre fichier dans ce dossier (ex: my-eans.txt) - il sera
+# automatiquement ignore par git grace au .gitignore.
+#
+# Les 3 EAN ci-dessous sont des produits publics generiques pour tester.
+
+3017620422003
+4006381333108
+8076809513753

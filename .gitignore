@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build output / cache
+dist/
+build/
+.cache/
+*.tsbuildinfo
+
+# Sessions et donnees sensibles (NE JAMAIS COMMIT)
+auth.json
+.env
+.env.local
+
+# Outputs des runs (donnees du magasin de l'utilisateur)
+report.csv
+summary.md
+outputs/
+
+# Diagnostic / debug (peut contenir HTML complet de la session)
+errors/*
+!errors/.gitkeep
+
+# EAN files (a part le sample qui est versione)
+eans/*.txt
+!eans/sample.txt
+!eans/.gitkeep
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*

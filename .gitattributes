@@ -1,0 +1,12 @@
+# Force LF partout par defaut (cross-platform safe)
+* text=auto eol=lf
+
+# Sauf pour les scripts batch Windows qui DOIVENT rester en CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Les fichiers binaires sont laisses tels quels
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
