@@ -405,6 +405,21 @@ ean-bulk-add/
 
 ---
 
+## Pour les développeurs / mainteneurs
+
+Si tu veux **modifier le code** ou **publier une nouvelle release**, lis le guide complet : **[MAINTENANCE.md](./MAINTENANCE.md)**.
+
+Il couvre :
+- Le setup du dev local
+- Les conventions de commit
+- Le workflow auto de release (`release.ps1` en 1 commande)
+- Les étapes manuelles si le script auto plante
+- La stratégie SemVer
+- Les scénarios courants (Asten change l'UI, mise à jour deps, etc.)
+- Le troubleshooting maintenance
+
+---
+
 ## Licence et auteur
 
 Outil interne. Pas de licence publique. Utilisation strictement privée pour le compte Asten Retail / RPOS associé.
