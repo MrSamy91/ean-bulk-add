@@ -42,3 +42,7 @@ desktop.ini
 npm-debug.log*
 pnpm-debug.log*
 yarn-debug.log*
+
+# Build portable output (genere par build-portable.ps1)
+dist-portable/
+ean-bulk-add-portable.zip

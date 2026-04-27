@@ -27,8 +27,16 @@ if (!BASE_URL) {
 }
 
 async function captureAuth() {
-  console.log(chalk.cyan('> Lancement de Chromium...'))
-  const browser = await chromium.launch({ headless: false })
+  // PLAYWRIGHT_CHANNEL permet d'utiliser un navigateur deja installe (msedge,
+  // chrome) au lieu de Chromium bundled. Utile en mode portable / restreint.
+  const channel = process.env.PLAYWRIGHT_CHANNEL
+  const browserName = channel ? `${channel} (system)` : 'Chromium'
+  console.log(chalk.cyan(`> Lancement de ${browserName}...`))
+
+  const browser = await chromium.launch({
+    headless: false,
+    ...(channel ? { channel } : {}),
+  })
   const context = await browser.newContext()
   const page = await context.newPage()
 

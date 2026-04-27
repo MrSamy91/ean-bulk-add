@@ -375,9 +375,17 @@ async function main(): Promise<void> {
     return
   }
 
-  // Etape 3 : lancer Chromium avec la session capturee
-  console.log(chalk.cyan('> Lancement de Chromium...'))
-  const browser = await chromium.launch({ headless: false })
+  // Etape 3 : lancer le navigateur avec la session capturee.
+  // PLAYWRIGHT_CHANNEL permet d'utiliser msedge ou chrome system installes
+  // (mode portable / restreint sans droit d'install Chromium).
+  const channel = process.env.PLAYWRIGHT_CHANNEL
+  const browserName = channel ? `${channel} (system)` : 'Chromium'
+  console.log(chalk.cyan(`> Lancement de ${browserName}...`))
+
+  const browser = await chromium.launch({
+    headless: false,
+    ...(channel ? { channel } : {}),
+  })
   const context = await browser.newContext({ storageState: AUTH_PATH })
   const page = await context.newPage()
 

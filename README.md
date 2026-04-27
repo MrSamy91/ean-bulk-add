@@ -10,14 +10,15 @@ Le script lit un fichier `.txt` contenant une liste de codes EAN (un par ligne),
 
 1. [Installation rapide (recommandée)](#installation-rapide-recommandée)
 2. [Installation manuelle par système](#installation-manuelle-par-système)
-3. [Usage quotidien (tout-en-un)](#usage-quotidien-tout-en-un)
-4. [Format du fichier EAN](#format-du-fichier-ean)
-5. [Configuration `.env`](#configuration-env)
-6. [Pendant le run](#pendant-le-run)
-7. [Sortie et rapport](#sortie-et-rapport)
-8. [Reprise après interruption](#reprise-après-interruption)
-9. [Re-capturer la session manuellement](#re-capturer-la-session-manuellement)
-10. [Dépannage](#dépannage)
+3. [Version portable (PC sans droits admin)](#version-portable-pc-sans-droits-admin)
+4. [Usage quotidien (tout-en-un)](#usage-quotidien-tout-en-un)
+5. [Format du fichier EAN](#format-du-fichier-ean)
+6. [Configuration `.env`](#configuration-env)
+7. [Pendant le run](#pendant-le-run)
+8. [Sortie et rapport](#sortie-et-rapport)
+9. [Reprise après interruption](#reprise-après-interruption)
+10. [Re-capturer la session manuellement](#re-capturer-la-session-manuellement)
+11. [Dépannage](#dépannage)
 
 ---
 
@@ -125,6 +126,57 @@ cp .env.example .env
 - **Node.js** : 20.x LTS ou plus récent
 - **pnpm** : 9.x ou plus récent (auto via corepack)
 - **Espace disque** : ~250 Mo (Chromium ~180 Mo + dépendances)
+
+---
+
+## Version portable (PC sans droits admin)
+
+Si le PC cible **n'a pas Node.js** et **ne peut pas l'installer** (pas de droits admin, internet restreint, AppLocker permissif sur les `.exe`...), on a une **version portable Windows totalement autonome**.
+
+### Caractéristiques
+
+- **Aucun install requis** — extraire le ZIP suffit
+- **Aucun droit admin requis** — tourne dans le profil utilisateur
+- **Aucun téléchargement au runtime** — tout est dans le ZIP
+- **Pas de Chromium bundled** — utilise **Microsoft Edge** (préinstallé sur Windows 10/11) via `channel: 'msedge'` de Playwright
+- **Taille** : ZIP ~50 MB, extrait ~160 MB
+
+### Construire le bundle (une fois, sur ton PC dev)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build-portable.ps1
+```
+
+Le script :
+1. Télécharge Node.js v22 portable depuis nodejs.org (~30 MB)
+2. Installe les dépendances en mode `--ignore-scripts` (skip Chromium)
+3. Génère un `start.bat` portable qui pointe vers le Node local
+4. Génère un `.env` configuré avec `PLAYWRIGHT_CHANNEL=msedge`
+5. Zippe le tout dans `ean-bulk-add-portable.zip`
+
+### Déployer sur le PC restreint
+
+1. Copie `ean-bulk-add-portable.zip` via USB / partage réseau / Dropbox / mail
+2. Sur le PC cible : extrait le ZIP n'importe où (Bureau, Documents...)
+3. Édite le `.env` extrait : remplace `YOUR_TENANT` par ton identifiant Asten
+4. Drag & drop ton fichier `.txt` sur `start.bat` extrait
+
+Au tout premier lancement, une fenêtre **Edge** s'ouvre pour te connecter à Asten. Aucune installation requise.
+
+### Pré-requis du PC cible
+
+- Windows 10 ou 11
+- Microsoft Edge OU Google Chrome (au moins un des deux, généralement Edge est par défaut)
+- 250 MB d'espace disque libre
+- **Aucune connexion internet nécessaire** une fois le ZIP copié
+
+### Si Edge n'est pas dispo (rare)
+
+Édite le `.env` du bundle extrait et change :
+```
+PLAYWRIGHT_CHANNEL=chrome
+```
+pour utiliser Google Chrome à la place.
 
 ---
 
